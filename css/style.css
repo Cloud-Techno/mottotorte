@@ -2264,7 +2264,9 @@ input[type="number"] {
 /* Inclusive Box Styles */
 .inclusive-box {
     background: #fdfaf3;
-    padding: 20px;
+    box-sizing: border-box;
+    min-width: 0;
+    padding: clamp(14px, 4vw, 20px);
     border-radius: 12px;
     border: 1px dashed var(--primary-color);
     margin: 20px 0;
@@ -2279,7 +2281,7 @@ input[type="number"] {
 
 .inclusive-list {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
     list-style: none;
     padding: 0;
@@ -2287,13 +2289,16 @@ input[type="number"] {
 
 .inclusive-list li {
     display: flex;
-    align-items: center;
+    min-width: 0;
+    align-items: flex-start;
     gap: 10px;
     font-size: 0.95rem;
     font-weight: 500;
+    overflow-wrap: anywhere;
 }
 
 .inclusive-list i {
+    flex: 0 0 auto;
     color: var(--primary-color);
     font-size: 1rem;
 }
